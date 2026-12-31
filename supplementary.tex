@@ -1,0 +1,78 @@
+%% SIGGRAPH 2027 Art Papers, long paper: supplementary material.
+%% Class options and author-year citations follow the call for papers.
+\documentclass[manuscript,review,anonymous]{acmart}
+\citestyle{acmauthoryear}
+
+%% ---- Draft notes ---------------------------------------------------------
+%% Red notes mark what is still missing. Change \draftnotestrue to
+%% \draftnotesfalse to hide them. Hiding a note does not resolve it.
+\newif\ifdraftnotes
+\draftnotestrue
+\newcommand{\todo}[1]{\ifdraftnotes{\color{red}\textbf{[TODO: #1]}}\fi}
+\newcommand{\unread}{\ifdraftnotes~{\color{red}(not read in full)}\fi}
+\newcommand{\placeholder}[1]{\fbox{\parbox[c][3.2cm][c]{0.92\linewidth}{\centering #1}}}
+
+%% ---- Review version: no rights block or ACM reference --------------------
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmJournal{PACMCGIT}
+
+\begin{document}
+\title{Supplementary Material: Foraging Listeners}
+\author{Anonymous Author(s)}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \country{Anonymous}}
+\maketitle
+
+\section{Foraging and Scanning Compared}
+
+The comparison ran the work's own analysis and control scripts outside Max and replaced only the way the readers walk. In the \emph{scanning} version, three readers move left to right along fixed rows at the same speeds. \emph{Random drift} removes the pull of the image, and \emph{no memory} removes familiarity. Foraging, drift and no-memory runs lasted three minutes and were repeated 20 times per picture. For the stroke test, 20 random strokes were drawn on each of five pictures. Table~\ref{tab:comparison} gives the results. \todo{preliminary values}
+
+\begin{table}
+  \caption{Foraging and scanning on the same five pictures. ``Richest'' cells have the highest appeal in the readers' own measure.}
+  \label{tab:comparison}
+  \begin{tabular}{lll}
+    \toprule
+    Question & Foraging & Scanning \\
+    \midrule
+    Strokes reached within 10 s & 100 of 100 & 46 of 100 \\
+    Median time to reach a stroke & 0.3 s & 11 s \\
+    Same note at the same moment in two runs & 27--34\% (mould: 90\%) & 100\% \\
+    Time on the richest 25\% of cells, mycelium & 45\% & 22\% \\
+    Time on the richest 25\% of cells, other pictures & 27--28\% & 23--26\% \\
+    Picture visited in 3 minutes & 72--95\% & 92--100\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The Prompt Log}
+
+The log holds 98 prompts, mostly in Chinese, covering the first eight weeks. Each was sorted by its main purpose (Table~\ref{tab:prompts}).
+
+\begin{table}
+  \caption{Purposes of the 98 prompts. \todo{preliminary count by an AI assistant. Two authors must code the prompts independently and report agreement.}}
+  \label{tab:prompts}
+  \begin{tabular}{lr}
+    \toprule
+    Main purpose of the prompt & Count \\
+    \midrule
+    Reporting a test result, an error or an aesthetic problem & 30 \\
+    Asking how something works or how to operate it & 24 \\
+    Giving a design direction or requirement & 17 \\
+    Asking for documentation & 12 \\
+    Approving or continuing & 8 \\
+    Asking the agent to propose a plan & 5 \\
+    Passing on an advisor's comments & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Numbers behind Two Changes}
+
+\textbf{Circling.} A hurrying reader's circle was up to six cells wide, while it could hear a stroke only within 1.5 cells. After the change, the simulated time before a reader left a short stroke fell from 3.4--13.8 seconds to 2.8--3.6 seconds.
+
+\textbf{Notes that passed too fast.} In simulation, note changes per voice fell from 2.27 to 1.0 per second, and the typical leap from 16 semitones to 2. These numbers describe the change. They do not show that the result is better.
+
+\end{document}

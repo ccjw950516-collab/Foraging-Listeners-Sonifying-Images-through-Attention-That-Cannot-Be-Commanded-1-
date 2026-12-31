@@ -1,0 +1,7 @@
+SUBMISSION FORM FIELDS (paste these into the form; not part of the PDF)
+
+WHY IT MATTERS (max 100 words)
+Tools that turn images into sound, and tools that turn words into code, share a promise: say what you want and it is done. This work studies the opposite situation. A painter calls listeners that keep their own path. A maker directs an AI that cannot perceive the result. In both, the human contribution is not specification but attention: noticing that something sounds wrong, or looks wrong, and answering. As generative tools spread through the arts, describing this work of attention precisely, including where it fails, helps artists claim it, teach it and question it.
+
+REPRESENTATIVE IMAGE (max 50 words)
+Three small luminous listeners wander across a growing mycelium. Each voices the colour, texture and lines beneath it. A painter's stroke calls them towards it and seeds new growth, but they soon leave to follow paths of their own.

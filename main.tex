@@ -1,0 +1,206 @@
+%% SIGGRAPH 2027 Art Papers, long paper: anonymous review version.
+%% Class options and author-year citations follow the call for papers.
+\documentclass[manuscript,review,anonymous]{acmart}
+\citestyle{acmauthoryear}
+
+%% ---- Draft notes ---------------------------------------------------------
+%% Red notes mark what is still missing. Change \draftnotestrue to
+%% \draftnotesfalse to hide them. Hiding a note does not resolve it.
+\newif\ifdraftnotes
+\draftnotestrue
+\newcommand{\todo}[1]{\ifdraftnotes{\color{red}\textbf{[TODO: #1]}}\fi}
+\newcommand{\unread}{\ifdraftnotes~{\color{red}(not read in full)}\fi}
+\newcommand{\placeholder}[1]{\fbox{\parbox[c][3.2cm][c]{0.92\linewidth}{\centering #1}}}
+
+%% ---- Review version: no rights block or ACM reference --------------------
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmJournal{PACMCGIT}
+
+\begin{document}
+
+\title{Foraging Listeners: Sonifying Images through Attention That Cannot Be Commanded}
+
+%% Keep real names out of this project until acceptance.
+\author{Anonymous Author(s)}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \country{Anonymous}}
+
+\begin{abstract}
+A painter who draws for a machine usually decides what the machine attends to. We describe a work in which that is not possible. Small autonomous listeners wander across a painting or a growing simulation, remember for a few seconds where they have been, and voice the colours, textures and lines they pass over. A stroke calls them. It does not decide which one comes, how long it stays or what it plays. We name this way of reading an image \emph{foraging}, and set it beside the two established modes of image sonification, scanning and probing. We present the work, a painter's account of drawing for it, and a small comparison that shows what foraging changes and where it falls short. The same relation returned in the making: most of the code was written by an AI agent that could neither hear nor see the result, and had to be guided by people who could.
+\end{abstract}
+
+%% Check these against https://dl.acm.org/ccs before submitting.
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10010405.10010469.10010474</concept_id>
+  <concept_desc>Applied computing~Media arts</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010405.10010469.10010475</concept_id>
+  <concept_desc>Applied computing~Sound and music computing</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Applied computing~Media arts}
+\ccsdesc[500]{Applied computing~Sound and music computing}
+\keywords{image sonification, autonomous agents, artificial ecology, painting, vibe coding}
+
+\maketitle
+
+\section{Introduction}
+
+A painter draws a short line across a dark screen. Threads of light begin to grow along it. Three small glowing dots, which had been drifting elsewhere, turn towards the line. One passes over it, its note changing as it crosses the new colour, and then it leaves. The painter did not tell it to come at that moment, and cannot make it stay.
+
+What changes for a painter when the thing that listens to the picture has an attention of its own? An image has no duration, so to turn it into sound someone or something must decide the order in which it is heard. Usually that decision belongs to a fixed scan or to a user's hand. We give it to a small group of autonomous readers. They wander, remember, forget, and can be called by a fresh stroke. We name this way of reading \emph{foraging}.
+
+The work asks the painter for a particular skill: guiding what cannot be fully controlled. Making it asked the same of us. Most of the code was written by an AI coding agent that could not hear a harsh tone or see a wrong colour, so every judgement about the work had to pass through a person who listened, looked and answered.
+
+We contribute:
+\begin{enumerate}
+  \item \textbf{A concept.} Foraging, a third mode of image sonification beside scanning and probing.
+  \item \textbf{A work.} A real-time loop of strokes, growth, readers and sound, with a painter's account of drawing for listeners that cannot be commanded.
+  \item \textbf{A test of the concept.} A comparison that changes only how the readers walk, and reports where foraging does less than we had assumed.
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Who holds the pointer?} \citet{yeo2005framework} distinguish two ways of sonifying an image. In \emph{scanning}, the order of reading is fixed in advance. In \emph{probing}, an operator moves a pointer over the image at will. Their framework allows arbitrary paths and hybrids of the two, but the pointer always follows either a schedule or a hand. Sonifyd~\citep{joo2019sonifyd}\unread{}, for example, moves a scan line across graphics and maps colour to timbre. We keep the pointer and change who holds it (Figure~\ref{fig:modes}).
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/three_modes.png}
+  \caption{Three ways of reading an image. In foraging the readers keep paths of their own, and a stroke can call some of them.}
+  \Description{Three schematic panels over the same simple picture. Scanning: three straight parallel arrows. Probing: one curved path ending in a pointer. Foraging: three separate wandering paths, two of which turn towards a short black stroke.}
+  \label{fig:modes}
+\end{figure}
+
+\paragraph{Agents on images.} Swarms have long travelled over pictures, mostly to make other pictures. In the work of \citet{alrifaie2013swarmic}, agents search a digital image for a focal colour chosen by the system, and paint where they find it, so that the picture is rendered anew. This is the closest precedent we know. Those agents make an image and work without a person or a lasting memory of where they have been. Our readers leave sound instead of paint, remember, and share the image with someone who is still drawing on it.
+
+\paragraph{Sounding ecologies.} Slime mould has been a source for sound for more than a decade, both through the electrical activity of the organism and through simulated foraging~\citep{miranda2011sounds}. \emph{Locus Diffuse}~\citep{hoy2021locus} places slime-mould agents in a shared musical environment where players act as food. Its players formed stories about the agents, but often judged them by eye more than by ear. Installations such as \emph{Inhabitat}~\citep{ji2018inhabitat}\unread{} and \emph{We Are Entanglement}~\citep{ji2025entanglement}\unread{} invite visitors into artificial ecologies. We share their interest in worlds that do not wait for the visitor. Our focus is narrower: how such a world listens to an image.
+
+\paragraph{Attention and tools.} \emph{BruSH\={U}}~\citep{liu2026brushu} turns the fleeting micro-actions of calligraphy into cues that an expert can notice. We take from it the idea that a system can direct attention without giving instruction. Studies of vibe coding, or programming by conversation with an AI, report that expertise moves towards evaluating results quickly~\citep{sarkar2025vibe}, and discuss the AI as an unruly collaborator~\citep{nold2026plundergeist}\unread{} and the shifting boundaries of authorship~\citep{tholander2026vibe}\unread{}. In our case, evaluating meant listening and looking.
+
+\section{Foraging as Listening}
+
+The work runs in Max on one computer. A screen shows a painting or a growing simulation, with one to five readers (three by default) moving over it (Figure~\ref{fig:overview}). Beneath the image, unseen, lies a grid 32 cells wide in which the system measures colour, texture and line. The parts form a loop (Figure~\ref{fig:loop}): what the painter hears depends on where the readers go, and where they go depends partly on what was just drawn.
+
+\begin{figure}
+  \centering
+  \placeholder{Image to come: a clean screenshot of readers foraging while a stroke is drawn}
+  \caption{Readers foraging in a growth system. \todo{screenshot}}
+  \Description{Placeholder for a screenshot of readers moving through a growing simulation.}
+  \label{fig:overview}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/loop.png}
+  \caption{The loop. A stroke does two things at once: it calls the readers and it seeds growth.}
+  \Description{A diagram. The painter draws a stroke. The stroke calls the readers and seeds growth. Growth changes the picture, which is read by the readers. The readers make sound, which is heard by the painter.}
+  \label{fig:loop}
+\end{figure}
+
+\subsection{A Reader's Attention}
+
+At every frame a reader looks at the cells around it, up to six cells away. Each cell has an appeal that rises with its texture and colour saturation and falls with its familiarity. The reader turns towards the balance of these appeals, with some random drift. It can only turn a little at a time, and it never stops.
+
+Familiarity is the readers' memory, and they share it. A cell becomes familiar when any reader passes, and the record fades: at the default setting, half of it is gone in about 5.6 seconds. A place that was just heard is dull; a little later it is new again.
+
+A stroke changes this balance. Fresh marks outweigh every other appeal and can be sensed from anywhere on the image. A reader hurries towards the strongest nearby mark, slows as it arrives, and uses the mark up by listening to it. The mark's pull halves in about 0.76 seconds of listening, and the reader moves on. The painter can call, but the call spends itself.
+
+\subsection{Two Scales of Hearing}
+
+Each reader is one voice in its own octave. The colour beneath it chooses the note: five colour families correspond to the five notes of a pentatonic scale. On black the voice steps down towards its home note, and on white or grey it climbs. Hue and saturation shape the timbre, lightness the loudness, texture the density of small grains, and position the place between the speakers. Crossing a clear outline plays a soft strike.
+
+Local reading alone was not enough. Different paintings sounded much the same, because several readers averaged them out. A second scale therefore measures the picture as a whole: brightness, contrast, main hue, variety of colour, and amount of texture and line. These set the key, the scale, the spread of the voices, the echo and the readers' speeds. The links between colour and pitch are rules we chose. We do not claim that eyes and ears share them.
+
+The stroke has a voice of its own, driven by gesture and not by colour. Fast strokes scrape and slow ones brush. Bends make the note waver, and long strokes ring on after the pen lifts. While the painter draws, the readers become quieter. Strokes come from a mouse, or from a hand in front of a camera, where pinching the thumb and index finger puts the pen down.
+
+\subsection{Pictures That Grow}
+
+The first version listened to still paintings. A finished painting can be read, but it cannot answer. In the current version the painting can give way to one of four growth simulations (Figure~\ref{fig:systems}): \emph{mycelium}, whose tips branch, join and slowly stop; \emph{mould colonies} that appear, breathe, fade and make room for others; \emph{Physarum}, 327,680 particles that follow and leave trails, in the tradition of \citet{jones2010characteristics}\unread{}; and \emph{reaction--diffusion}, two simulated chemicals forming spots, mazes and worms, a system described by \citet{pearson1993complex}\unread{}. Holding a coloured card in front of the camera fades from one to another, and the sound changes with it. What the readers will hear next is partly what the painter has just made possible.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/growth_systems.png}
+  \caption{The four growth systems. \todo{replace these low-resolution stills with final screenshots}}
+  \Description{Four square stills on black: branching blue-white threads; pink radial colonies with green stripes; green and blue vein-like networks; and a field of rainbow-coloured maze patterns with small ringed cells.}
+  \label{fig:systems}
+\end{figure}
+
+The work is modest in its means while it runs: one computer, no cloud service and no generative model. On the maker's computer it holds 30 frames per second. \todo{computer model, power draw, and frame rate on the painter's older laptop}
+
+\section{Painting with Foragers}
+
+%% ------------------------------------------------------------------------
+%% THE PAINTER WRITES THIS SECTION, in the first person ("I").
+%% About 400 words. Write in any language first; translate afterwards.
+%%  1. Why did I want my paintings to be heard?
+%%  2. One moment when a reader or a sound surprised me. Which picture,
+%%     which stroke, what did I hear?
+%%  3. Did I draw differently afterwards? If not, say so.
+%%  4. What still bothers me about it?
+%% No names, school or project title: the review is anonymous.
+%% ------------------------------------------------------------------------
+\todo{The painter's own account goes here, in the first person, about 400 words: why the paintings should be heard; one surprising moment; whether the drawing changed; what still bothers you.}
+
+\section{What Foraging Changes}
+
+To test the concept, we ran the work's own scripts outside Max and replaced only the way the readers walk; the mapping from image to sound was untouched. We compared foraging with three readers scanning fixed rows, with random drift that ignores the image, and with foraging without memory. We used one painting and one still from each growth system, with 20 three-minute runs per picture. An AI assistant wrote and ran this comparison. The supplementary material gives the full results. \todo{values are preliminary, from low-resolution stills; rerun with final images and check by hand}
+
+Two differences follow from the definitions. A fixed scan repeats itself exactly and cannot answer a stroke. Foragers did not repeat, and reached all 100 test strokes within ten seconds; the scan happened to cross 46.
+
+\textbf{Memory matters.} With it, readers visited 4--12 percentage points more of the picture in the first minute, on all five pictures, and returned less often to places just heard.
+
+\textbf{Curiosity matters less than we had assumed} (Figure~\ref{fig:comparison}). On the mycelium, readers spent 45\% of their time on the richest quarter of the image, against 29\% for random drift. On the other four pictures the difference was at most 1.6 points. A reader balances the appeal of everything nearby, and when every direction is rich, the pulls cancel. Bright threads on black give it a direction; a densely painted canvas does not.
+
+We therefore do not claim that the readers find what is interesting in a painting. Foraging, as built here, is a way of reading that can be called, that remembers, and that does not repeat.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{figures/foraging_vs_scanning.png}
+  \caption{(a, b)~Paths of three readers during the first 25 seconds. (c)~Share of time on the richest quarter of cells. Bars show one standard deviation over 20 runs. (d)~Strokes reached, out of 100, after drawing ends. \todo{preliminary}}
+  \Description{Four panels. Foraging readers wander in curves over a painting and a mycelium, while scanning readers follow straight rows. Foraging spends 45 percent of its time on the richest cells of the mycelium but 27 to 28 percent on the other pictures. Foraging reaches all 100 strokes almost at once; scanning reaches 46 within ten seconds.}
+  \label{fig:comparison}
+\end{figure}
+
+\section{Guiding an Agent That Cannot Hear}
+
+The work was made over ten weeks. One author, the painter, made the paintings, developed browser-based sketches of the four growth systems with the help of Claude, revised code by hand, and took part in building the Max patch. The other author gave technical direction for Max. An advisor guided the project as a whole. Both authors wrote prompts for Claude Code, an AI coding agent, which wrote and revised most of the code. It could simulate parts of the system, but it could not open Max, hear its sound or see its window.
+
+We draw on nine weekly reports, drafted by the agent, and on a log of 98 prompts from the first eight weeks. The log does not record who wrote which, so we treat it as joint work. Sorted by main purpose, the largest group, 30 prompts, does not instruct the agent. It reports what someone saw or heard after running the work. \todo{preliminary count; two authors must code the prompts independently and report agreement} Three such reports show how perception entered the code. Quotations are our translations.
+
+\textbf{Circling.} An advisor noticed that after a stroke a reader would go round and round it. The agent traced this to geometry: a hurrying reader turned in a circle wider than its own hearing, so it circled a mark it could never reach. It was changed to slow down and turn more sharply on arrival. We ran the piece and wrote that the circling was ``not as obvious as before, so let's leave it like this for now.'' A person saw a behaviour, the agent found its cause, and a person decided when it was good enough.
+
+\textbf{Yellow.} In the agent's test, the mycelium looked almost the same as the painter's sketch. In the work itself, large areas turned yellow: ``a yellow background, not the blue-green I had.'' The window's background was opaque, and in this simulation opacity means ``glowing node''. The agent's test could confirm its own logic, but not the world in which the work had to appear.
+
+\textbf{Notes that passed too fast.} When colour was first allowed to choose the notes, the rule worked as specified, yet the result sounded like sound effects. Nothing was broken, so no test could have failed. The remedy was musical: a shared beat, the nearest octave, and stepwise motion on black and white. Someone had to hear the problem before there was one to solve.
+
+It would be tidy to say that the humans decided and the agent executed. The log does not support this. We noticed that different paintings sounded alike, suggested that whole-image features might drive the sound, and asked for a plan. The reply to that plan was two words: ``start implementing.'' Many specific mappings therefore came from the agent. Authorship here lies less in originating each rule than in noticing, refusing, and asking again.
+
+\section{Discussion}
+
+\paragraph{Calling is not commanding.} Every stroke in our test was reached, usually at once. A sceptical reader may say that this is command by another name. The difference lies in what follows. The painter does not choose which reader comes, what it sounds like on the way, or how long it stays. A probe goes where the hand goes and stops when the hand stops; a forager has somewhere else to be. How strongly a stroke calls remains a design decision, and a weaker call would make a more independent world.
+
+\paragraph{Two kinds of guidance.} Readers and agent are both guided, but not in the same way. The readers perceive the image, in their limited way. The agent never perceived the work. It was most useful when a perception could be turned into a cause, such as a circle too wide or a background too opaque. Where the result merely sounded wrong, it had nothing to find until someone said so.
+
+\paragraph{Frugal to run, not to make.} The finished work is small and local, and its rules can be read. Its making was not frugal. The code depended on a large language model running in remote data centres, whose energy use we cannot report, and we see no way to subtract that cost from the finished piece. What the process leaves behind is a work that will run without the model that helped to write it.
+
+\paragraph{Limitations.} The work has not yet been exhibited, and we have not studied other painters or audiences. The painter's account is one person's. The comparison uses five still images, while the live work reads a growing picture about once a second. The prompt log was written by the people who made the work, and it records what was asked, not everything that was heard.
+
+\section{Conclusion}
+
+Scanning gives an image a schedule, and probing gives it a hand. Foraging gives it visitors. They come when called, remember for a while and leave. Making them with an agent that could not hear placed the same demand on us that the work places on its painter: to call, to attend to what comes back, and to call again.
+
+%% No acknowledgments in the review version (the call forbids them).
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
